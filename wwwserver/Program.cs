@@ -16,8 +16,19 @@ while (true) {
 
     string? line = rd.ReadLine();
     Console.WriteLine($"Request: {line}");
+    string[] parts = line?.Split(' ') ?? Array.Empty<string>();
+    string filename = parts[1];
+    if (filename == "/") filename = "/index.html";
+    string filepath = "wwwroot" + filename;
     //string html = System.IO.File.ReadAllText("wwwroot/index.html");
-    byte[] html = System.IO.File.ReadAllBytes("wwwroot/index.html");
+    if (!System.IO.File.Exists(filepath)) {
+        client.Send(System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 404 Not Found\r\nContent-Type: text/html\r\n\r\nNicht gefunden!"));
+        client.Shutdown(SocketShutdown.Both);
+        client.Close();
+        continue;
+    }
+
+    byte[] html = System.IO.File.ReadAllBytes(filepath);
     byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + html.Length + "\r\n\r\n");
 
     client.Send(header);
