@@ -35,6 +35,9 @@ while (true) {
     }
 
     byte[] html = System.IO.File.ReadAllBytes(filepath);
+    string htmlString = System.Text.Encoding.UTF8.GetString(html);
+    htmlString = htmlString.Replace("$$", DateTime.Now.ToString());
+    html = System.Text.Encoding.UTF8.GetBytes(htmlString);
     byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 200 OK\r\nContent-Type: " + contentType + "\r\nContent-Length: " + html.Length + "\r\n\r\n");
 
     client.Send(header);
