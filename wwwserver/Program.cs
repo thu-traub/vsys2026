@@ -16,7 +16,9 @@ while (true) {
 
     string? line = rd.ReadLine();
     Console.WriteLine($"Request: {line}");
-    wr.WriteLine("HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nUhrzeit: " + DateTime.Now + "\r\n");
+    wr.WriteLine("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n");
+    string html = System.IO.File.ReadAllText("wwwroot/index.html");
+    wr.WriteLine(html);
     wr.Flush();
 
     client.Shutdown(SocketShutdown.Both);
