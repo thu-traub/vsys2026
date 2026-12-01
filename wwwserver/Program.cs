@@ -12,14 +12,16 @@ while (true) {
 
     NetworkStream ns = new NetworkStream(client);
     StreamReader rd = new StreamReader(ns);
-    StreamWriter wr = new StreamWriter(ns);
+//    StreamWriter wr = new StreamWriter(ns);
 
     string? line = rd.ReadLine();
     Console.WriteLine($"Request: {line}");
-    wr.WriteLine("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n");
-    string html = System.IO.File.ReadAllText("wwwroot/index.html");
-    wr.WriteLine(html);
-    wr.Flush();
+    //string html = System.IO.File.ReadAllText("wwwroot/index.html");
+    byte[] html = System.IO.File.ReadAllBytes("wwwroot/index.html");
+    byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + html.Length + "\r\n\r\n");
+
+    client.Send(header);
+    client.Send(html);
 
     client.Shutdown(SocketShutdown.Both);
     client.Close();
