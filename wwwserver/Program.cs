@@ -19,6 +19,12 @@ while (true) {
     string[] parts = line?.Split(' ') ?? Array.Empty<string>();
     string filename = parts[1];
     if (filename == "/") filename = "/index.html";
+    string extension = System.IO.Path.GetExtension(filename);
+    string contentType = extension switch {
+        ".html" => "text/html",
+        ".webp" => "image/webp",
+        _ => "application/octet-stream"
+    };
     string filepath = "wwwroot" + filename;
     //string html = System.IO.File.ReadAllText("wwwroot/index.html");
     if (!System.IO.File.Exists(filepath)) {
@@ -29,7 +35,7 @@ while (true) {
     }
 
     byte[] html = System.IO.File.ReadAllBytes(filepath);
-    byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + html.Length + "\r\n\r\n");
+    byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.0 200 OK\r\nContent-Type: " + contentType + "\r\nContent-Length: " + html.Length + "\r\n\r\n");
 
     client.Send(header);
     client.Send(html);
