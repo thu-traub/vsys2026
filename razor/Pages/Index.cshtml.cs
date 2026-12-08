@@ -5,9 +5,15 @@ namespace razor.Pages;
 
 public class IndexModel : PageModel
 {
-    public DateTime CurrentTime { get; set; } = DateTime.Now;
+    private readonly ITime time;
+
+    public String Message { get; private set; } = "";
+    public IndexModel(ITime time)
+    {
+        this.time = time;
+    }
     public void OnGet()
     {
-        CurrentTime = DateTime.Now;
+        Message = time.GetTime();
     }
 }
