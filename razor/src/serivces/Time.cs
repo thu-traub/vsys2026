@@ -1,7 +1,13 @@
 public class Time : ITime
 {
+    private readonly IConfiguration conf;
+
+    public Time(IConfiguration conf)
+    {
+        this.conf = conf;
+    }
     public String GetTime()
     {
-        return $"Current time is {DateTime.Now}";
+        return $"{conf["Message:de"]} {DateTime.Now}";
     }
 }
