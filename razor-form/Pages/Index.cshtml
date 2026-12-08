@@ -4,4 +4,11 @@
     ViewData["Title"] = "Home page";
 }
 
-<p>Demo</p>
+<form method="get">
+    <input type="text" name="Name" /><br />
+    <input type="text" name="Vorname" /><br />
+    <button type="submit">Submit</button>
+</form>
+
+<p>Name = @Model.Person.Name</p>
+<p>Vorname = @Model.Person.Vorname</p>
