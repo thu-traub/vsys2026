@@ -1,0 +1,12 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form method="post">
+    <input type="hidden" name="click" value="@Model.ClickCount" />
+    <input type="submit" name="click" value="Click Me" />
+</form>
+
+<p>Anzahl der Click = @Model.ClickCount</p>
