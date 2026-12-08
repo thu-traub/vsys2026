@@ -6,11 +6,11 @@ public class Person
     public long Id { get; set; }
 
     [JsonPropertyName("name")]
-    public string Name { get; set; }
+    public string Name { get; set; } = "";
 
     [JsonPropertyName("age")]
     public long Age { get; set; }
 
     [JsonPropertyName("email")]
-    public string Email { get; set; }
+    public string Email { get; set; } = "";
 }
