@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-public partial class Person
+public class Person
 {
     [JsonPropertyName("id")]
     public long Id { get; set; }
